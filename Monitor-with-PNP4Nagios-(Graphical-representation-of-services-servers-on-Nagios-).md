@@ -333,3 +333,74 @@ define service{
 **/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg**
 
 **systemctl restart nagios**
+
+
+Next, access Nagios in the Hosts section and there will be a display like this:
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/ca940fda-30c2-4518-adda-b7ae42f0f621)
+
+
+when you click on graph logo  
+ From the picture above, we can see there is an icon in the red box and if you click the icon, there will be a display like this:
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/b5db0f14-2e94-4ea3-9349-fff7959e4903)
+
+
+
+And if you access to Services section in Nagios, you can see there are icons in the services like in the below image:
+
+
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/f0e2aa00-be30-4c1e-96d7-d8a1a4e667c5)
+
+
+From the two pictures above we see only localhost is getting graphics from pnp4nagios while for vps1 host it is not getting graphics. So, if we want to display graphics for vps1, we must configure
+
+## sudo nano  /usr/local/nagios/etc/objects/vps1/hosts-service-template.cfg 
+ In the file, we add the script:
+
+**use       host-pnp**
+
+
+in the host section in the file and we add the script:
+
+**use     service-pnp**
+
+
+in the service section in the file. Please look at the image below:
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/77ddf95d-403a-430f-b332-660cebe6e9bd)
+
+
+After that, we run the commands below:
+
+* systemctl restart npcd.service 
+
+* systemctl restart httpd.service 
+
+* /usr/local/pnp4nagios/bin/npcd -d -f /usr/local/pnp4nagios/etc/npcd.cfg 
+
+* /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg 
+
+* systemctl restart nagios.service
+
+
+Wait for a few minutes and then go to Nagios in the Hosts section. We should see the display as in the image below:
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/4e00c44c-d360-4326-a1a8-03f49d71909b)
+
+And if we go to the Services section, we can see many icons will display in the vps1:
+
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/c1c7f9a5-699b-417f-934d-5debfd460aeb)
+
+And if we go to the Services section, we can see many icons will display in the vps1:
+
+
+#                                                  **Note**
+
+If you want to reset the pnp4nagios graph so go to /usr/local/pnp4nagios/var/perfdata/ folder. In that folder, you can see several folders representing the hosts on your Nagios. For example, you want to reset the pnp4nagios graphic for the vps1 host, then you go to the vps1 folder and then you can delete all the files in that folder or if you want it faster, you can use the following command:
+
+**rm -rf /usr/local/pnp4nagios/var/perfdata/vps1/***
+ 
+
+After that rrd will appear automatically so that the pnp4nagios graph will appear in the browser.
