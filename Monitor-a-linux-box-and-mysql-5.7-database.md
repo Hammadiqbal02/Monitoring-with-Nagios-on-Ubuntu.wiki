@@ -234,33 +234,47 @@ define host  {
 define service  {
      use                       local-service
 
+
      host_name               localhost, mysql_server
+
 
      service_description         Current Users
 
+
      check_command            check_local_users!20!50
 
+
  }
+
 define service  {
 
  use                             local-service
 
+
  host_name                  localhost, mysql_server
+
 
  service_description             Root Partition
 
- check_command              check_local_disk!20%!10%!/
+
+ check_command              check_local_disk!20%!10%!
+
 
  }
+
 define service  {
 
  use                              local-service
 
+
  host_name                     localhost, mysql_server
+
 
  service_description                      PING
 
+
  check_command              check_ping!100.0,20%!500.0,60%
+
 
  }
 
@@ -279,57 +293,88 @@ define service  {
 
 
 
-define service { 
+define service  { 
+
  host_name                                      mysql_server
+
 
  service_description                           MySQL Connections
 
+
  check_command                         check_mysql_health!192.168.20.131!3306!nagios!Pa_s1234!threads-connected
+
 
  notification_interval                             1
 
+
  notification_options                           w,u,c,r,f,s
+
 
  check_interval                                     1
 
+
  retry_interval                                     1
+
 
  contact_groups                                    admins
 
+
  notifications_enabled                              1
+
 
  notification_period                               24x7
 
+
  max_check_attempts                                 3
+
 
  check_period                                     24x7
 
+
  }
+
 define service  { 
 
- host_name                                                          mysql_server
+ host_name                                                          mysql_server 
+
+
 
  service_description                                               MySQL Uptime
 
+
+
  check_command                                         check_mysql_health!192.168.20.131!3306!nagios!Pa_s1234!uptime
+
 
  check_interval                                                           1
 
+
  retry_interval                                                           1
+
 
  contact_groups                                                          admins
 
+
  notifications_enabled                                                    1
+
 
  notification_period                                                    24x7
 
+
  notification_options                                                w,u,c,r,f,s
+
 
  notification_interval                                                       1
 
+
+
  max_check_attempts                                                         3
 
+
+
  check_period                                                             24x7
+
+
 
 }
 
