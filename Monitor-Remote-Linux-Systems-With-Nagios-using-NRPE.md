@@ -218,3 +218,11 @@ sudo systemctl restart nagios
 
 
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/328b5e2d-a45c-43c1-9bb8-7ed0c73c9121)
+
+
+
+
+### Within a minute, you should start seeing the status on the services page.
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/9f1c9588-d61a-47ac-9e1a-b16937cc0ec7)
+
