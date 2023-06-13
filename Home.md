@@ -156,7 +156,7 @@ sudo systemctl enable nagios
 
 
 
-                                                  ************NOTE ( ALERT )************
+                                                  ************  👍 NOTE ( ALERT )  ************
 
 # If you face an error like unable to get Process or status not running ( if you click on any file and it will download in CGi format)
 
@@ -172,7 +172,8 @@ GO to nagios.cfg file and open in nano editor :
 ## if you cannot find file use will use below command
 **find / -name "nagios.cfg"**
 
-For example 👍 find / -name "filename.extension"
+For example
+ 👍 find / -name "filename.extension"
 
 ## if you cannot find in file use  crtl+w in nano editor
 
