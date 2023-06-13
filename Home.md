@@ -150,7 +150,7 @@ sudo systemctl enable nagios
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/d27ea317-6c50-4b98-83b0-8354c23975e0)
 
 
-# Open your web browser and access Nagios web interface via the URL http://ServerIP/nagios
+# Open your web browser and access Nagios web interface via the URL http://ServerIP/nagios   or  if you are using Nagios4 use http://ServerIP/nagios4
 
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/732188cb-0934-4b7d-9348-1f212109d86f)
 
@@ -177,7 +177,6 @@ For example 👍 find / -name "filename.extension"
 ## if you cannot find in file use  crtl+w in nano editor
 
      **minimal.cfg**   replace with   **cgi.cfg **
-
 
 
                       
