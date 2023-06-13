@@ -21,7 +21,7 @@ It works on a Server/Agent architecture where the server that hosts Nagios (core
 
  3. you will be root user 
 
-*****1. **Install and Configure Nagios Core*****
+***1. **Install and Configure Nagios Core*****
 
 ## Update the system packages
 
