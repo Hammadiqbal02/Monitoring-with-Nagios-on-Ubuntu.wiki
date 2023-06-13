@@ -1,3 +1,6 @@
+**# Install Nagios on Ubuntu**
+
+
 
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/2ed7b6db-f45d-4141-8184-d2eb84e20dd7)
 
@@ -7,7 +10,7 @@ Nagios is an open-source tool for monitoring network applications, services, and
 
 It works on a Server/Agent architecture where the server that hosts Nagios (core) uses plugins to communicate with remote hosts through agents like the Nagios Remote Plugin Executor. The final reports generated from the logs are visually represented through the user interface.
 
-_**Q: How to install Nagios on Ubuntu ?**_
+👍 **Q: How to install Nagios on Ubuntu ?**
 
 **Prerequisites**
 ### Create a **[root]** user with sudo access by using below command.
@@ -18,7 +21,7 @@ _**Q: How to install Nagios on Ubuntu ?**_
 
  3. you will be root user 
 
-***1.   **Install and Configure Nagios Core****
+*****1. **Install and Configure Nagios Core*****
 
 ## Update the system packages
 
@@ -183,10 +186,11 @@ For example
                       
 **----------------------or------------------------ **
 
+
+
+
 if you facing still any issue you will check the logs
 
 **check your Log's :**
 👍 tail /var/log/httpd/error_log   
-
-
 
