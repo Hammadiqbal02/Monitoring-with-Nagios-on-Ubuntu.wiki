@@ -109,11 +109,12 @@ sudo nano  /usr/local/nagios/etc/objects/commands.cfg
 
 **Add the following Nagios command definition to the file.**
 # .check_nrpe. command definition
-define command{
 
-command_name check_nrpe
+define command {
 
-command_line /usr/lib64/nagios/plugins/check_nrpe -H $HOSTADDRESS$ -t 30 -c $ARG1$
+command_name  check_nrpe
+
+command_line  /usr/lib64/nagios/plugins/check_nrpe -H $HOSTADDRESS$ -t 30 -c $ARG1$
 
 }
 
@@ -131,7 +132,7 @@ You can also use the following template and modify it according to your requirem
 
 
 define host {
-            use                     linux-server
+            use                       linux-server
 
             host_name               client.itzgeek.local
 
@@ -150,7 +151,7 @@ define hostgroup {
 }
 
 define service {
-            use                     local-service
+            use                         local-service
 
             host_name               client.itzgeek.local
 
@@ -161,7 +162,7 @@ define service {
 }
 
 define service {
-            use                     local-service
+            use                        local-service
 
             host_name               client.itzgeek.local
 
@@ -172,7 +173,7 @@ define service {
 }
 
 define service {
-            use                     local-service
+            use                        local-service
 
             host_name               client.itzgeek.local
 
@@ -183,7 +184,7 @@ define service {
 }
 
 define service {
-            use                     local-service
+            use                        local-service
 
             host_name               client.itzgeek.local
 
