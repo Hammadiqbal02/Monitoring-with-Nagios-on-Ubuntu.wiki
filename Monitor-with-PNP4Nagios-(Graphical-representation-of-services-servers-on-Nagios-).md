@@ -49,7 +49,35 @@ http://your_ip_server/pnp4nagios
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/e9b2aba0-d0c9-4ece-b935-861f0e71c779)
 
 
+
+
+
+
+
+
+
 **### if your Php version is lower then 7.4 you must follow below commands and tricks**
+
+
+**# Method 1st**
+
+to Downgrade existing php version (use -v for version for example my version is 7.0 move to 5.6)  :
+
+* php -v
+* sudo apt update
+* sudo apt install software-properties-common
+* sudo add-apt-repository ppa:ondrej/php
+* sudo apt update
+* sudo apt install php5.6 php5.6-cli php5.6-common php5.6-mysql php5.6-mbstring php5.6-gd php5.6-intl php5.6-xml php5.6-zip
+* php -v
+* sudo a2dismod php7.0 ; sudo a2enmod php5.6 ; sudo service apache2 restart
+
+
+**# Method 2nd**
+
+
+
+
 
 Now, type the below command to delete the pnp4nagios install file:
 
