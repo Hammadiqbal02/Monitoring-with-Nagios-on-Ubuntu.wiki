@@ -143,5 +143,6 @@ define contact {
 
 
 ### Alerts are running :
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/9e26d4d4-1a9e-4dc9-bb1d-a10300b509fc)
 
-https://teams.microsoft.com/l/message/48:notes/1685043194276?context=%7B%22contextType%22%3A%22chat%22%7D
+
