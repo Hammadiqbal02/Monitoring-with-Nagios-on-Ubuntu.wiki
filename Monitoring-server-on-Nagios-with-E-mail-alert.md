@@ -89,7 +89,7 @@ define contact {
 **sudo nano clientconfigurationfile.cfg**
 
 
-In each service add following line as explained in video
+### In each service add following line as explained in video
  
   
    notifications_enabled        1
@@ -105,7 +105,7 @@ In each service add following line as explained in video
 
 
 
-In each host add following line as explained in video
+### In each host add following line as explained in video
 
 
 
