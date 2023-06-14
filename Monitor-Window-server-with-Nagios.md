@@ -106,20 +106,20 @@ define service {
 ### After you are done, save the changes and exit.
  **Explanation of the various parameters:**
 
-**host_name **= A short name used to identify the host
+* **host_name**= A short name used to identify the host
 
-**notification_interval **= the number of “time units” to wait before re-notifying a contact that this service is still down or unreachable. This value is in minutes
+* **notification_interval**= the number of “time units” to wait before re-notifying a contact that this service is still down or unreachable. This value is in minutes
 
-**notification_options **= Used to determine when notifications for the host should be sent out. Valid options are a combination of one or more of the following: d = send notifications on a DOWN state, u = send notifications on an UNREACHABLE state, r = send notifications on recoveries (OK state), f = send notifications when the host starts and stops flapping, and s = send notifications when scheduled downtime starts and ends
+* **notification_options**= Used to determine when notifications for the host should be sent out. Valid options are a combination of one or more of the following: d = send notifications on a DOWN state, u = send notifications on an UNREACHABLE state, r = send notifications on recoveries (OK state), f = send notifications when the host starts and stops flapping, and s = send notifications when scheduled downtime starts and ends
 
-**check_interval **= Used to define the number of “time units” to wait before scheduling the next “regular” check of the service. “Regular” checks are those that occur when the service is in an OK state or when the service is in a non-OK state, but has already been rechecked max_check_attempts number of times
-**retry_interval **= used to define the number of “time units” to wait before scheduling a re-check of the service
+* **check_interval**= Used to define the number of “time units” to wait before scheduling the next “regular” check of the service. “Regular” checks are those that occur when the service is in an OK state or when the service is in a non-OK state, but has already been rechecked max_check_attempts number of times
+* **retry_interval**= used to define the number of “time units” to wait before scheduling a re-check of the service
 
-**contact_groups **= This is a list of the short names of the contact groups that should be notified whenever there are problems (or recoveries) with this service. Multiple contact groups should be separated by commas
+* **contact_groups**= This is a list of the short names of the contact groups that should be notified whenever there are problems (or recoveries) with this service. Multiple contact groups should be separated by commas
 
-**notifications_enabled **= used to determine whether or not notifications for a host or service are enabled. Values: 0 = disable host notifications, 1 = enable host notifications.
+* **notifications_enabled**= used to determine whether or not notifications for a host or service are enabled. Values: 0 = disable host notifications, 1 = enable host notifications.
 
-**notification_period **= used to specify the short name of the time period during which notifications of events for this service can be sent out to contacts. No service notifications will be sent out during times which is not covered by the time period
+* **notification_period**= used to specify the short name of the time period during which notifications of events for this service can be sent out to contacts. No service notifications will be sent out during times which is not covered by the time period
 
 ### Step 3: Next, still on the Nagios server, open nagios.cfg located at: /usr/local/nagios/etc/
 
@@ -140,81 +140,83 @@ systemctl restart nagios.service or systemctl restart nagios
 **now go to your windows OS(  C:drive )**
 ## **Modify the nsclient.ini file located at C:\Program Files\NSClient++**
 
-; Undocumented section
+Undocumented section
 [/settings/default]
 
-; PASSWORD - Password used to authenticate against server
+PASSWORD - Password used to authenticate against server
 
-;password = time
+password = time
 
-; ALLOWED HOSTS - A comaseparated list of allowed hosts. You can use netmasks (/ syntax) or * to create ranges.
-allowed hosts = 192.168.0.11
-port = 12489
+* ALLOWED HOSTS - A comaseparated list of allowed hosts. You can use netmasks (/ syntax) or * to create ranges.
+* allowed hosts = 192.168.0.11
+* port = 12489
 
-; Undocumented section
-[/modules]
+* Undocumented section
+* [/modules]
 
-; CheckSystem - Various system related checks, such as CPU load, process state, service state memory usage and PDH counters.
-CheckSystem = 1
+* CheckSystem - Various system related checks, such as CPU load, process state, service state memory usage and PDH counters.
+* CheckSystem = 1
 
-; NSClientServer - A server that listens for incoming check_nt connection and processes incoming requests.
-NSClientServer = 1
+* NSClientServer - A server that listens for incoming check_nt connection and processes incoming requests.
+* NSClientServer = 1
 
-; CheckExternalScripts - Execute external scripts
-CheckExternalScripts = 1
+*  CheckExternalScripts - Execute external scripts
+* CheckExternalScripts = 1
 
-; CheckHelpers - Various helper function to extend other checks.
-CheckHelpers = 1
+*  CheckHelpers - Various helper function to extend other checks.
+* CheckHelpers = 1
 
-; CheckEventLog - Check for errors and warnings in the event log.
-CheckEventLog = 1
+* CheckEventLog - Check for errors and warnings in the event log.
+* CheckEventLog = 1
 
-; CheckDisk - CheckDisk can check various file and disk related things.
-CheckDisk = 1
+* CheckDisk - CheckDisk can check various file and disk related things.
+* CheckDisk = 1
 
-; CheckNSCP - Use this module to check the healt and status of NSClient++ it self
-CheckNSCP = 1
+* CheckNSCP - Use this module to check the healt and status of NSClient++ it self
+* CheckNSCP = 1
 
-; NRPEServer - A server that listens for incoming NRPE connection and processes incoming requests.
-NRPEServer = 1
+* NRPEServer - A server that listens for incoming NRPE connection and processes incoming requests.
+* NRPEServer = 1
 
-; Undocumented section
-[/modules]
+* Undocumented section
+* [/modules]
 
-; Undocumented key
-CheckExternalScripts = 1
+* Undocumented key
+* CheckExternalScripts = 1
 
-; Undocumented key
-CheckHelpers = 1
+* Undocumented key
+* CheckHelpers = 1
 
-; Undocumented key
-CheckEventLog = 1
+* Undocumented key
+* CheckEventLog = 1
 
-; Undocumented key
-CheckNSCP = 1
+* Undocumented key
+* CheckNSCP = 1
 
-; Undocumented key
-CheckDisk = 1
+* Undocumented key
+* CheckDisk = 1
 
-; Undocumented key
-CheckSystem = 1
+* Undocumented key
+* CheckSystem = 1
 
-; Undocumented key
-NSClientServer = 1
+* Undocumented key
+* NSClientServer = 1
 
-; Undocumented key
-NRPEServer = 1
+* Undocumented key
+* NRPEServer = 1
 
 
 ### Step 6: Allow port 12489 through the windows firewall
 
 
-Go to command line in ubuntu and check
+* Go to command line in ubuntu and check
  👍 Ufw status
- if firewall is off ok otherwise allow 
-👍  ufw enable 
-👍 ufw allow port 12489  and again check port allow or not 
-👍 ufw status 
+
+*  if firewall is off ok otherwise allow 
+ 👍  ufw enable 
+
+* ufw allow port 12489  and again check port allow or not 
+ 👍 ufw status 
 
 
 ### Step 7: restart the NSClient++ Monitoring Agent service
