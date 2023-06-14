@@ -26,21 +26,26 @@
 
 
 
-### Check your domain name by type  **hosts**  command in shell
+### Check your domain name by type  **hostname**  command in shell
+
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/ecfe170f-bba3-4281-8361-ebcfec0aefea)
+
 
 FOLLOW Below steps :
-
 
 ### Step 1
 * apt-get install mailutils
 * apt-get install sendmail
 * apt-get install sendmail*
 
-### Step 2
-**sudo nano /etc/hosts**
-in this file you will se domain name 
-127.0.0.1 localhost(domain-name)
-127.0.1.1 localhost.localdomain localhost
+### Step 2 :👍  sudo nano /etc/hosts
+
+in this file, you will see domain name 
+127.0.0.1 localhost(host-name)
+127.0.1.1 localhost.localdomain localhost  it will look like as below (hostname.domainname  hostname)
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/21653cc6-546b-4212-a916-787217c0453e)
 
 ### Step 3
 **sudo nano contact.cfg in objects**
@@ -48,48 +53,55 @@ in this file you will se domain name
 
 define contact {
 
-    contact_name              nagiosadmin
+    contact_name                nagiosadmin
              
-    use            eneric-contact     
+    use                        eneric-contact     
     
-    alias          Nagios Admin     
+    alias                       Nagios Admin     
      
-    email          youremail@gmail.com  
+    email                       youremail@gmail.com  
 
-    service_notification_period  24x7
-
-
-    service_notification_options  w,u,c,r,f,s
+    service_notification_period          24x7
 
 
-    service_notification_commands    notify-service-by-email
+    service_notification_options        w,u,c,r,f,s
 
 
-    host_notification_period     24x7
+    service_notification_commands      notify-service-by-email
 
 
-    host_notification_options    d,u,r,f,s
+    host_notification_period          24x7
 
-    host_notification_commands    notify-host-by-email
+
+    host_notification_options        d,u,r,f,s
+
+    host_notification_commands      notify-host-by-email
 
 }
+
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/edd0ff11-eb9f-4225-bc1f-a640452ea68e)
 
 ### Step 4
 **sudo nano command.cfg**
 
 * locate "notify-service-by-email" & "notify-host-by-email"
-
+**just add "x" at the end of mail ib bith line as below **
 
 * replace existing portion in command by /usr/bin/mailx
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/660ca2dd-1cad-48be-8bc3-945060ae6f41)
 
-### * but make sure mailx available in /usr/bin/ otherwise move/install mailx on this location or change location in **command.cfg**
+###  👍 **note :** but make sure mailx available in /usr/bin/ otherwise move/install mailx on this location or change location in **command.cfg**
 
 ### Step 5
 
 **sudo nano clientconfigurationfile.cfg**
 
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/b06425ef-d0d1-4503-94bc-f246012e5913)
 
-### In each service add following line as explained in video
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/ee11cac8-ee39-497c-a849-b3cafe4d29a1)
+
+### In each service add following line 
  
   
    notifications_enabled        1
@@ -105,8 +117,7 @@ define contact {
 
 
 
-### In each host add following line as explained in video
-
+### In each host add following line 
 
 
 
@@ -127,4 +138,10 @@ define contact {
 
    contacts                 nagiosadmin
 
+### Added the lines in your monitoring server 
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/51c429c6-ef75-443b-8c10-1f390cd406cc)
 
+
+### Alerts are running :
+
+https://teams.microsoft.com/l/message/48:notes/1685043194276?context=%7B%22contextType%22%3A%22chat%22%7D
