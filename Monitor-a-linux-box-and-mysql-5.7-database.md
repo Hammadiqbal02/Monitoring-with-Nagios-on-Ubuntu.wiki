@@ -2,9 +2,9 @@
 
 ### What we will be doing:
 
-· Installing NRPE on the linux box.
-· Installing mysql 5.7 databse
-· Nagios configuration to monitor the linux box and the mysql database
+* Installing NRPE on the linux box.
+* Installing mysql 5.7 databse
+* Nagios configuration to monitor the linux box and the mysql database
 
 ## 1. Installing NRPE
 
@@ -75,29 +75,20 @@ sudo systemctl start mysql
 sudo systemctl enable mysql
 
 
-sudo grep ‘temporary password’ /var/log/mysql.log
-
-
 We will run the mysql_secure_installation script to perform the following MYSQL security recommendations:
 
-We will run the mysql_secure_installation script to perform the following MYSQL security recommendations:
-
-> · Changing the MySQL root password
-> · Removing anonymous user accounts
-> · Disabling root logins outside of localhost
-> · Removing test databases.
+*  Changing the MySQL root password
+*  Removing anonymous user accounts
+*  Disabling root logins outside of localhost
+*  Removing test databases.
 
 sudo mysql_secure_installation
 
-## we have successfully installed mysql on the linux box.
-
-## We can now connect to the mysql database:
+## we have successfully installed mysql on the linux box & We can now connect to the mysql database:
 
 mysql –u root –p
 
-## Step 7:
-
-## With mysql installed, we configure the firewall to allow access to port 3306 (default port for mysql)
+## Step 7: With mysql installed, we configure the firewall to allow access to port 3306 (default port for mysql)
 
 sudo ufw allow 3306
 
@@ -105,10 +96,9 @@ sudo firewall-cmd --reload
 
 
 
-## Step 9:
+## Step 9: We now create a user for Nagios:
+** note: 192.168.20.132(nagios localhost IP) is the ip of my Nagios box (enter the ip of your Nagios box)**
 
-## We now create a user for Nagios:
-## note: 192.168.20.132 is the ip of my Nagios box (enter the ip of your Nagios box)
 create user ‘nagios’@’192.168.20.132' identified by ‘Pas1234’;
 grant usage on *.* to ‘nagios’@’192.168.20.132';
 flush privileges;
@@ -119,22 +109,16 @@ flush privileges;
 **3. Nagios configuration to monitor the linux box and the mysql database**
 
 
-## Step 1:
-
-## We go to the nagios box and download check_mysql_health
+## Step 1:  We go to the nagios box and download check_mysql_health
 
 wget https://labs.consol.de/assets/downloads/nagios/check_mysql_health-2.2.2.tar.gz
 
 
-## Step 2:
-
-## Change directory to the download location and unzip the file
+## Step 2: Change directory to the download location and unzip the file
 
 tar zxvf check_mysql_health-2.2.2.tar.gz
 
-## Step 3:
-
-## Change directory to the extracted folder:
+## Step 3: Change directory to the extracted folder:
 
 cd check_mysql_health-2.2.2/
 
@@ -146,33 +130,25 @@ cd check_mysql_health-2.2.2/
 Make
 
 
-## Step 4:
+## Step 4: Still in check_mysql_health-2.2.2 directory, we change directory to plugins-scripts:
 
-## Still in check_mysql_health-2.2.2 directory, we change directory to plugins-scripts:
 cd plugins-scripts
 
 ## we now test the check_mysql_health:
-** note: 192.168.20.131 is the ip of the mysql box**
-
+**note: 192.168.20.131 is the ip of the mysql box**
 
 ./check_mysql_health -H 192.168.20.131 — user nagios — password Pa_s1234 — mode uptime
 
 **We should see: OK — database is up since xxxxxxx minutes | uptime=xxxxxxxxxx**
 
 
-## Step 5:
-
-## Still on the Nagios server, we will add an entry to the command file. change directory to /usr/local/nagios/etc/objects
-
-
+## Step 5:  Still on the Nagios server, we will add an entry to the command file. change directory to /usr/local/nagios/etc/objects
 
 
 cd /usr/local/nagios/etc/objects
 
 
-## Step 6:
-
-## nqno commands.cfg
+## Step 6: nano commands.cfg
 
 ## add the following:
 
@@ -184,10 +160,8 @@ define command  {
 
 }
 
-## Step 7:
+## Step 7: Ideally, we should have separate config files for the servers/host and the services, but for the purposes of this tutorials, we will do everything in one file. We will add an entry for the linux box (the myusql box) change directory to: /usr/local/nagios/etc/objects
 
-## Ideally, we should have separate config files for the servers/host and the services, but for the purposes of this tutorials, we will do everything in one file.
-## We will add an entry for the linux box (the myusql box) change directory to: /usr/local/nagios/etc/objects
 cd /usr/local/nagios/etc/objects
 
 ## Step 8:
@@ -227,9 +201,7 @@ define host  {
 
 
 
-## Step 9:
-
-## We can monitor a lot of things with Nagios, but we will only monitor the current users, the root partition and ping
+## Step 9: We can monitor a lot of things with Nagios, but we will only monitor the current users, the root partition and ping
 
 define service  {
      use                       local-service
@@ -284,9 +256,7 @@ define service  {
 ## one entry here is the **hostname**.
 ## For the MYSQL box, we defined as: **mysql_server**
 
-## Step 10:
-
-## a number of things can be monitored, like table-lock-contention, threads-connected, slow-queries, long-running-procs, etc. But we will keep it simple and monitor the number of MYSQL connections and MYSQL uptime.
+## Step 10: a number of things can be monitored, like table-lock-contention, threads-connected, slow-queries, long-running-procs, etc. But we will keep it simple and monitor the number of MYSQL connections and MYSQL uptime.
 
 
 **#optional( if you monitor more services)**
