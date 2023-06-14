@@ -26,7 +26,7 @@ Copy paste the provided link in your favorite browser:
 **After create/choose workspace you will click on add to slack**
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/636be6f5-3c91-48aa-a356-57b6383d1b91)
 
-** click on ADD to integration **
+### click on ADD to integration 
 
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/b49bf874-5bf3-4a51-9c44-64b0b96e8eb9)
 
@@ -80,7 +80,12 @@ Here are the steps necessary to setup the Nagios integration.
 
 }
 
+### Verify: see define command check your path and confirm it it on your right place and also check channel name is same as made in work space #alerts #ops name 
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/8d25a193-5734-4f3a-b5e5-b9ac2b635c58)
+
+
 * define command {
+
       command_name notify-service-by-slack
 
       command_line /usr/local/bin/slack_nagios.pl -field slack_channel=#alerts -field HOSTALIAS="$HOSTNAME$" -field SERVICEDESC="$SERVICEDESC$" -field SERVICESTATE="$SERVICESTATE$" -field SERVICEOUTPUT="$SERVICEOUTPUT$" -field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
@@ -88,7 +93,9 @@ Here are the steps necessary to setup the Nagios integration.
 }
 
 * define command {
+
       command_name notify-host-by-slack
+
       command_line /usr/local/bin/slack_nagios.pl -field slack_channel=#ops -field HOSTALIAS="$HOSTNAME$" -field HOSTSTATE="$HOSTSTATE$" -field HOSTOUTPUT="$HOSTOUTPUT$" -field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
 }
 
@@ -111,3 +118,5 @@ Customize the slack_channel command options to specify the channel(s) where you 
 
 
 **Restart Nagios and wait for some alerts!**
+
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/26ef6cc0-dcf0-40b2-8fde-43c992795f03)
