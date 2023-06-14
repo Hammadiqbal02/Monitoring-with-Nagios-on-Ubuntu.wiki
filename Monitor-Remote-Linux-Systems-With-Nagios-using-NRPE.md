@@ -12,8 +12,7 @@ sudo apt install -y nagios-nrpe-server nagios-plugins
 Modify the NRPE configuration file to accept the connection from the Nagios server, Edit the /etc/nagios/nrpe.cfg file
 
 sudo nano /etc/nagios/nrpe.cfg
-
-**open it **
+**open it**
 ### Add the Nagios servers IP address, separated by comma like below
 allowed_hosts=192.168.0.10(nagios localhost IP)
 
@@ -31,7 +30,7 @@ Below command lines let you monitor logged in users, system load, root filesyste
 
 👍 sudo nano /etc/nagios/nrpe.cfg
 
-## # COMMAND DEFINITIONS
+##  COMMAND DEFINITIONS
 
 👍 command[check_users]=/usr/lib/nagios/plugins/check_users -w 5 -c 10
 👍 command[check_load]=/usr/lib/nagios/plugins/check_load -w 15,10,5 -c 30,25,20
@@ -39,7 +38,7 @@ Below command lines let you monitor logged in users, system load, root filesyste
 👍 command[check_swap]=/usr/lib/nagios/plugins/check_swap -w 20% -c 10%
 👍 command[check_total_procs]=/usr/lib/nagios/plugins/check_procs -w 150 -c 200
 
-### ### In the above command definition -w stands for warning and -c stands for critical.
+### In the above command definition -w stands for warning and -c stands for critical.
 
 
 **Test Nagios Checks**
@@ -85,12 +84,11 @@ This NRPE plugin provides check_nrpe plugin which contacts the NRPE server on re
 Edit the Nagios configuration file to include all .cfg files inside the /usr/local/nagios/etc/servers director
 sudo cd   /usr/local/nagios/etc/servers
 
-
-**Create a configuration directory.**
+**Create a configuration directory**
 
 👍 sudo mkdir /usr/local/nagios/etc/servers
 
-👍** Note:** if there is no server name dir use mkdir to make it at above  mention path
+**👍Note: if there is no server name dir use mkdir to make it at above  mention path**
 
 **open the nagios.cfg file**
 
