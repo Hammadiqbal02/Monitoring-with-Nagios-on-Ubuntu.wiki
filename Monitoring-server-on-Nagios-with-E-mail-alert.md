@@ -142,7 +142,7 @@ define contact {
 ![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/51c429c6-ef75-443b-8c10-1f390cd406cc)
 
 
-### Alerts are running :
-![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/9e26d4d4-1a9e-4dc9-bb1d-a10300b509fc)
+### Alerts are coming :
 
+![image](https://github.com/Hammadiqbal02/Monitoring-with-Nagios-on-Ubuntu/assets/136422749/bbfee097-21df-4203-8c9c-55f09f2d24e8)
 
