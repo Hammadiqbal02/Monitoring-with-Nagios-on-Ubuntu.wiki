@@ -3,41 +3,41 @@
 
 There are several plugins that we can install to display graphics in Nagios but in this article, we will discuss the pnp4nagios plugin. PNP4Nagios is an addon for the Nagios Network Monitoring System and provides easy-to-use, easy-to-configure RRDTools-based performance charts fed by the performance data output of the Nagios Plugins
 
-## 1. Install the packages
+# 1. Install the packages
 
 ## We must install the dependencies packages by typing the below command:
 
-sudo add-apt-repository ppa:ondrej/php
+* sudo add-apt-repository ppa:ondrej/php
 
-sudo apt update
+* sudo apt update
 
-sudo apt install php5.6 php5.6-cli php5.6-common php5.6-gd php5.6-xml rrdtool librrdp-perl
+* sudo apt install php5.6 php5.6-cli php5.6-common php5.6-gd php5.6-xml rrdtool librrdp-perl
 
-php5.6 -v
+* php5.6 -v
 
-cd /tmp
+* cd /tmp
 
-wget -O pnp4nagios.tar.gz https://github.com/lingej/pnp4nagios/archive/0.6.26.tar.gz
+* wget -O pnp4nagios.tar.gz https://github.com/lingej/pnp4nagios/archive/0.6.26.tar.gz
 
-tar xzf pnp4nagios.tar.gz
+* tar xzf pnp4nagios.tar.gz
 
-cd pnp4nagios-0.6.26/
+* cd pnp4nagios-0.6.26/
 
-./configure --with-httpd-conf=/etc/apache2/sites-enabled
+* ./configure --with-httpd-conf=/etc/apache2/sites-enabled
 
-make all
+* make all
 
-make fullinstall
+* make fullinstall
 
-make install-webconf
+* make install-webconf
 
-make install-config
+* make install-config
 
-make install-init
+* make install-init
 
-systemctl daemon-reload
+* systemctl daemon-reload
 
-systemctl restart apache2
+* systemctl restart apache2
 
 
 ## 2. Go to pnp4nagios page
@@ -54,9 +54,7 @@ http://your_ip_server/pnp4nagios
 
 
 
-
-
-**### if your Php version is lower then 7.4 you must follow below commands and tricks**
+**if your Php version is lower then 7.4 you must follow below commands and tricks**
 
 
 **# Method 1st**
@@ -74,8 +72,6 @@ to Downgrade existing php version (use -v for version for example my version is 
 
 
 **# Method 2nd**
-
-
 
 
 
@@ -109,7 +105,7 @@ a. Error of get_magic_quotes_runtime()
 
                        OR
 
-**## Call to undefined function get_magic_quotes_runtime()**
+**### Call to undefined function get_magic_quotes_runtime()**
 
 ### on your pnp4nagios page like the below image:
 
@@ -142,7 +138,7 @@ a. Error of get_magic_quotes_runtime()
 
 
                         
-                                       ** convert it into  **
+##                                        ** convert it into  **
 
 
 
@@ -226,7 +222,7 @@ Refresh your pnp4nagios page and see what happens on the page.
 
  
 
-## **3. Change nagios.cfg file**
+# **3. Change nagios.cfg file**
 
 ### Next, we will change nagios.cfg file. If you use CentOS, copy the commands below:
  
@@ -271,7 +267,7 @@ Refresh your pnp4nagios page and see what happens on the page.
 
 
 
-# **4. Integrate pnp4nagios with Nagios**
+**# 4. Integrate pnp4nagios with Nagios**
 
 ### After that, we want to integrate pnp4nagios with Nagios. You can choose the method you use to integrate pnp4nagios with Nagios from the 3 methods below:
 
