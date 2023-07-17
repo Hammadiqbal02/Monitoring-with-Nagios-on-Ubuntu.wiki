@@ -173,7 +173,7 @@ GO to nagios.cfg file and open in nano editor :
 
 ## if you cannot find in file use  crtl+w in nano editor
 
-     **minimal.cfg**   replace with   **cgi.cfg **
+     **cgi.cfg**   replace with   **minimal.cfg **
 
 
                       
